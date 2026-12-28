@@ -49,8 +49,8 @@ env:
   # FLUTTER_RISCV64_VERSION needs a run of its rustdesk-engine-riscv64 workflow first.
   FLUTTER_RISCV64_VERSION: "3.44.9"
   RS_PUB_KEY: "${{secrets.RS_PUB_KEY}}"
-  RENDEZVOUS_SERVER: "${{secrets.RENDEZVOUS_SERVER}}"
-  API_SERVER: "${{secrets.API_SERVER}}"
+ RENDEZVOUS_SERVER: "${{secrets.RENDEZVOUS_SERVER}}"
+ API_SERVER: "${{secrets.API_SERVER}}"
   # From flutter_infra_release/releases/releases_linux.json; a new FLUTTER_RISCV64_VERSION needs it.
   FLUTTER_RISCV64_SHA256: "a9120fa4a01048bdef438ddc3a2d4b7389662ea98a95db86eeaf10382bc4efcb"
   # bin/internal/engine.version of FLUTTER_RISCV64_VERSION.
