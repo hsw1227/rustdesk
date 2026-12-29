@@ -1,7 +1,8 @@
-name: Build Custom RustDesk Client (macOS only)
+name: Build Custom RustDesk Client (macOS arm64 only)
 
-# 仅用于重试/单独构建 macOS 版本（x86_64 Intel + aarch64 Apple Silicon）。
-# 主工作流中 macOS job 因 runner 容量被取消或 runner 失联时，可单独重跑，不影响 Android / Windows / Linux。
+# 仅用于单独构建/重试 macOS Apple Silicon (aarch64) 版本。
+# macos-26 (arm64) 排队时多次因容量不足被取消（The job was not acquired by Runner），
+# 这里改用同为 arm64 的 macos-15 标准 runner，避开紧张的 macos-26 池。
 
 on:
   push:
@@ -39,16 +40,8 @@ jobs:
       matrix:
         job:
           - {
-              target: x86_64-apple-darwin,
-              os: macos-26-intel,
-              extra-build-args: "",
-              extra-cargo-features: "",
-              arch: x86_64,
-              vcpkg-triplet: x64-osx,
-            }
-          - {
               target: aarch64-apple-darwin,
-              os: macos-26,
+              os: macos-15,
               extra-build-args: "--screencapturekit",
               extra-cargo-features: ",screencapturekit",
               arch: aarch64,
