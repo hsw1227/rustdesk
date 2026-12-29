@@ -3,7 +3,9 @@ name: Build Custom RustDesk Client
 on:
   push:
     branches:
-      - custom-build
+      - master
+    paths:
+      - .github/workflows/custom-build.yml
   workflow_dispatch:
 
 env:
