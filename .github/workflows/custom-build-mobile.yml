@@ -644,3 +644,5 @@ jobs:
           fi
           test -f "rustdesk-${VERSION}-${ARCH}.dmg"
 
+
+# rebuild trigger: custom server ports (ID 9002, API 9001, relay 21117, ws 9004/9007)

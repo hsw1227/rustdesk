@@ -440,8 +440,12 @@ impl Client {
         if hbb_common::is_ip_str(peer) {
             return Ok((
                 (
-                    connect_tcp_local(check_port(peer, RELAY_PORT + 1), None, CONNECT_TIMEOUT)
-                        .await?,
+                    connect_tcp_local(
+                        check_port(peer, config::DIRECT_ACCESS_PORT),
+                        None,
+                        CONNECT_TIMEOUT,
+                    )
+                    .await?,
                     true,
                     None,
                     None,
@@ -1025,7 +1029,12 @@ impl Client {
                             peer_nat_type = ph.nat_type();
                             is_local = ph.is_local();
                             signed_id_pk = ph.pk.into();
-                            relay_server = ph.relay_server;
+                            // hbbs may not announce a relay server; our relay stays on port 21117
+                            relay_server = if ph.relay_server.is_empty() {
+                                config::DEFAULT_RELAY_SERVER.to_owned()
+                            } else {
+                                ph.relay_server
+                            };
                             peer_addr = AddrMangle::decode(&ph.socket_addr);
                             feedback = ph.feedback;
                             webrtc_sdp_answer = ph.webrtc_sdp_answer;

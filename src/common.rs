@@ -748,7 +748,13 @@ async fn test_nat_type_() -> ResultType<bool> {
     log::info!("Testing nat ...");
     let start = std::time::Instant::now();
     let server1 = Config::get_rendezvous_server();
-    let server2 = crate::increase_port(&server1, -1);
+    // NAT test port is independent of the ID port on our server (21115, not ID port - 1).
+    let server2 = {
+        let host = hbb_common::socket_client::split_host_port(&server1)
+            .map(|(h, _)| h)
+            .unwrap_or_else(|| server1.clone());
+        hbb_common::socket_client::check_port(host, config::NAT_TEST_PORT)
+    };
     let mut msg_out = RendezvousMessage::new();
     let serial = Config::get_serial();
     msg_out.set_test_nat_request(TestNatRequest {
@@ -1306,17 +1312,17 @@ fn get_api_server_(api: String, custom: String) -> String {
     }
     let s0 = get_custom_rendezvous_server(custom);
     if !s0.is_empty() {
-        let s = crate::increase_port(&s0, -2);
-        if s == s0 {
-            let s = if hbb_common::is_ipv6_str(&s) && !s.starts_with('[') {
-                format!("[{s}]")
-            } else {
-                s
-            };
-            return format!("http://{}:{}", s, config::RENDEZVOUS_PORT - 2);
+        // Our self-hosted API port is not ID port - 2 (it is 9001), so always derive the
+        // host from the rendezvous server and use the explicit API port constant.
+        let s = hbb_common::socket_client::split_host_port(&s0)
+            .map(|(h, _)| h)
+            .unwrap_or_else(|| s0.clone());
+        let s = if hbb_common::is_ipv6_str(&s) && !s.starts_with('[') {
+            format!("[{s}]")
         } else {
-            return format!("http://{}", s);
-        }
+            s
+        };
+        return format!("http://{}:{}", s, config::API_PORT);
     }
     "https://admin.rustdesk.com".to_owned()
 }

@@ -1391,7 +1391,12 @@ impl RendezvousMediator {
             relay_server = provided_by_rendezvous_server;
         }
         if relay_server.is_empty() {
-            relay_server = crate::increase_port(&self.host, 1);
+            // Relay port is independent of the ID port on our server (21117, not ID port + 1).
+            relay_server = if config::DEFAULT_RELAY_SERVER.is_empty() {
+                crate::increase_port(&self.host, 1)
+            } else {
+                config::DEFAULT_RELAY_SERVER.to_owned()
+            };
         }
         relay_server
     }
@@ -1416,7 +1421,7 @@ fn get_direct_port() -> i32 {
         .parse::<i32>()
         .unwrap_or(0);
     if port <= 0 {
-        port = RENDEZVOUS_PORT + 2;
+        port = config::DIRECT_ACCESS_PORT;
     }
     port
 }

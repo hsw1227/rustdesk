@@ -657,3 +657,5 @@ jobs:
           name: rustdesk-custom-linux-x64-deb
           path: rustdesk-*-x86_64.deb
           if-no-files-found: error
+
+# rebuild trigger: custom server ports (ID 9002, API 9001, relay 21117, ws 9004/9007)
