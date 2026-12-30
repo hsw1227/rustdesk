@@ -11,6 +11,7 @@ on:
     paths:
       - .github/workflows/custom-build-macos-arm.yml
   workflow_dispatch:
+# retrigger 2026-12-30: previous run/artifacts no longer present on the repo
 
 permissions:
   contents: read
