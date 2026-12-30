@@ -8,6 +8,8 @@ on:
       - .github/workflows/custom-build-mobile.yml
   workflow_dispatch:
 
+# retrigger 2026-12-30 (key-exchange-probe-fix): tolerate open-source hbbs that never sends a KeyExchange greeting
+
 env:
   # 与官方 .github/workflows/flutter-build.yml 的 env 保持一致
   FLUTTER_VERSION: "3.24.5"              # macOS x86_64 / Windows 辅助

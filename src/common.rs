@@ -2345,8 +2345,14 @@ async fn key_exchange(conn: &mut Stream, key: &str, log_on_success: bool) -> Res
     let Some(rs_pk) = rs_pk else {
         bail!("Handshake failed: invalid public key from rendezvous server");
     };
-    match timeout(READ_TIMEOUT, conn.next()).await? {
-        Some(Ok(bytes)) => {
+    // Only the Pro/API rendezvous server greets with a KeyExchange; the open-source hbbs
+    // waits for the client to speak first. Do not sit through the full READ_TIMEOUT (18s)
+    // for the greeting: treat silence as "server does not offer the exchange" so callers
+    // fall back to the unencrypted legacy path immediately instead of failing with
+    // "Failed to secure tcp: deadline has elapsed".
+    const KEY_EXCHANGE_PROBE: Duration = Duration::from_secs(3);
+    match timeout(KEY_EXCHANGE_PROBE, conn.next()).await {
+        Ok(Some(Ok(bytes))) => {
             if let Ok(msg_in) = RendezvousMessage::parse_from_bytes(&bytes) {
                 match msg_in.union {
                     Some(rendezvous_message::Union::KeyExchange(ex)) => {

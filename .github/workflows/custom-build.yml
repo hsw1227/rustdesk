@@ -8,6 +8,8 @@ on:
       - .github/workflows/custom-build.yml
   workflow_dispatch:
 
+# retrigger 2026-12-30 (key-exchange-probe-fix): tolerate open-source hbbs that never sends a KeyExchange greeting
+
 env:
   # 与官方 .github/workflows/flutter-build.yml 的 env 保持一致；升级 RustDesk 后如构建失败，先核对这几项
   FLUTTER_VERSION: "3.24.5"
