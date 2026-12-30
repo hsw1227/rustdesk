@@ -2350,8 +2350,9 @@ async fn key_exchange(conn: &mut Stream, key: &str, log_on_success: bool) -> Res
     // for the greeting: treat silence as "server does not offer the exchange" so callers
     // fall back to the unencrypted legacy path immediately instead of failing with
     // "Failed to secure tcp: deadline has elapsed".
-    const KEY_EXCHANGE_PROBE: Duration = Duration::from_secs(3);
-    match timeout(KEY_EXCHANGE_PROBE, conn.next()).await {
+    // `timeout()` takes milliseconds (u64), same unit as READ_TIMEOUT (18_000 ms).
+    const KEY_EXCHANGE_PROBE_MS: u64 = 3_000;
+    match timeout(KEY_EXCHANGE_PROBE_MS, conn.next()).await {
         Ok(Some(Ok(bytes))) => {
             if let Ok(msg_in) = RendezvousMessage::parse_from_bytes(&bytes) {
                 match msg_in.union {

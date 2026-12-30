@@ -12,7 +12,7 @@ on:
       - .github/workflows/custom-build-macos-arm.yml
   workflow_dispatch:
 
-# retrigger 2026-12-30 (key-exchange-probe-fix): tolerate open-source hbbs that never sends a KeyExchange greeting
+# retrigger 2026-12-30 (key-exchange-probe-fix2): fix timeout unit (u64 ms) so the 3s probe compiles
 # retrigger 2026-12-30: previous run/artifacts no longer present on the repo
 
 permissions:
